@@ -1,10 +1,11 @@
-import express from 'express';
+import express, { Router } from 'express';
 import path from 'path';
 
 
 interface Options {
     port: number;
     publicPath?: string;
+    routes: Router
 }
 
 export class Server {
@@ -12,6 +13,7 @@ export class Server {
     private app = express();
     private readonly port: number;
     private readonly publicPath: string;
+    private readonly routes: Router;
 
 
     constructor(options: Options){
@@ -19,13 +21,21 @@ export class Server {
 
         this.port = port;
         this.publicPath = publicPath || 'public';
+        this.routes = options.routes;
         
     }
 
     async start(){
 
+
+        // middlewares
+        this.app.use(express.json()); //raw json
+        this.app.use(express.urlencoded({extended: true})); // x-www-form-urlencoded
+
         // public folder
         this.app.use(express.static('public'));
+
+        this.app.use(this.routes);
 
         // default route, similar al get '*'
         this.app.use((req, res) => {
