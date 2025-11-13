@@ -1,3 +1,11 @@
 node_modules/
 certs/
 .env
+/generated/prisma
+/postgres
+/dist
+/src/generated/prisma
+
+/src/generated/prisma
+
+/src/generated/prisma

@@ -37,7 +37,8 @@ export class Server {
 
         this.app.use(this.routes);
 
-        // default route, similar al get '*'
+
+        // default route, similar al get '*', SPA
         this.app.use((req, res) => {
             const indexPath = path.join(__dirname, `../../${this.publicPath}/index.html`);
             res.sendFile(indexPath);
@@ -48,3 +49,4 @@ export class Server {
         })
     }
 }
+
